@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Mini Display Studio — a tiny virtual desk companion with games, clock, weather and reminders.">
+  <title>Mini Display Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✳</span><div><strong>MINI DISPLAY</strong><small>STUDIO · POCKET COMPANION</small></div></div>
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♪</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="homeScreen">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR LITTLE COMPANION <span id="moodLabel">· FEELING OKAY</span></div>
+        <div class="pet-stage" id="petStage">
+          <div class="spark spark-a">✦</div><div class="spark spark-b">·</div>
+          <svg class="cat" id="catFace" viewBox="0 0 240 190" role="img" aria-label="Pixel-style cat face">
+            <path class="cat-line" d="M39 82 L43 18 L82 54 L96 49 L120 46 L144 49 L158 54 L197 18 L201 82 L211 99 L207 139 L190 157 L50 157 L33 139 L29 99 Z"/>
+            <path class="cat-line" d="M51 43 L78 67 M189 43 L162 67"/>
+            <g id="eyes"><path class="eye" d="M70 101 L94 94 M146 94 L170 101"/></g>
+            <path class="nose" d="M114 116 L126 116 L120 124Z"/>
+            <path class="mouth" d="M120 124 L120 137 M120 137 L110 145 L102 137 M120 137 L130 145 L138 137"/>
+            <path class="whisker" d="M34 116 L8 108 M34 131 L5 131 M206 116 L232 108 M206 131 L235 131"/>
+          </svg>
+          <div class="pet-caption"><strong id="petName">Mochi</strong><span id="petStatus">is hanging out with you</span></div>
+        </div>
+        <div class="mood-actions">
+          <button class="action-chip" data-emotion="happy">♡ Pet</button>
+          <button class="action-chip" data-emotion="love">✦ Cheer up</button>
+          <button class="action-chip" data-emotion="sleepy">☾ Rest</button>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-screen="clock"><span class="q-icon">◷</span><span><b id="quickTime">--:--</b><small>Dhaka time</small></span></button>
+          <button class="quick-card" data-screen="weather"><span class="q-icon">☼</span><span><b id="quickWeather">Weather</b><small>Dhaka, Bangladesh</small></span></button>
+        </div>
+      </section>
+
+      <section class="screen" id="clockScreen">
+        <div class="section-head"><div><div class="eyebrow">LOCAL TIME</div><h1>Dhaka Clock</h1></div><span class="section-icon">◷</span></div>
+        <div class="clock-card"><div class="clock-time" id="clockTime">--:--:--</div><div id="clockDate" class="muted">Loading date…</div><div class="timezone">ASIA / DHAKA · UTC+6</div></div>
+      </section>
+
+      <section class="screen" id="weatherScreen">
+        <div class="section-head"><div><div class="eyebrow">OUTSIDE RIGHT NOW</div><h1>Weather</h1></div><span class="section-icon">☼</span></div>
+        <div class="weather-card"><div class="weather-symbol" id="weatherSymbol">☁</div><div><div class="temperature" id="temperature">--°</div><div id="weatherDescription" class="muted">Getting Dhaka weather…</div></div></div>
+        <div class="stats-grid"><div class="stat"><small>HUMIDITY</small><b id="humidity">--%</b></div><div class="stat"><small>WIND</small><b id="wind">-- km/h</b></div></div>
+        <p class="footnote" id="weatherUpdated">Weather for Dhaka · Open-Meteo</p>
+        <button class="primary-btn" id="refreshWeather">↻ Refresh weather</button>
+      </section>
+
+      <section class="screen" id="gamesScreen">
+        <div class="section-head"><div><div class="eyebrow">A LITTLE PLAY TIME</div><h1>Mini Games</h1></div><span class="section-icon">✧</span></div>
+        <div class="game-list">
+          <button class="game-card" data-game="snake"><span class="game-art snake-art">▦</span><span><b>Snake</b><small>Collect dots. Don't hit yourself.</small></span><span class="arrow">›</span></button>
+          <button class="game-card" data-game="reaction"><span class="game-art reaction-art">!</span><span><b>Reaction Test</b><small>Wait for green, then tap fast.</small></span><span class="arrow">›</span></button>
+          <button class="game-card" data-game="flappy"><span class="game-art flappy-art">◉</span><span><b>Flappy Mochi</b><small>Tap to flap through the gaps.</small></span><span class="arrow">›</span></button>
+          <button class="game-card" data-game="shooter"><span class="game-art shooter-art">⌁</span><span><b>Space Shooter</b><small>Move and shoot incoming targets.</small></span><span class="arrow">›</span></button>
+          <button class="game-card" data-game="meteor"><span class="game-art meteor-art">✦</span><span><b>Meteor Blaster</b><small>Clear the falling meteors.</small></span><span class="arrow">›</span></button>
+        </div>
+      </section>
+
+      <section class="screen" id="gameScreen">
+        <div class="game-top"><button class="back-btn" id="gameBack">← All games</button><span class="eyebrow" id="gameTag">MINI GAME</span></div>
+        <h1 id="gameTitle">Snake</h1>
+        <div class="game-board-wrap"><canvas id="gameCanvas" width="320" height="320"></canvas><div id="gameOverlay" class="game-overlay"><b id="overlayTitle">Ready?</b><span id="overlayText">Tap start to play.</span><button class="primary-btn" id="gameStart">Start game</button></div></div>
+        <div class="game-controls" id="gameControls">
+          <button data-dir="up">↑</button><div><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+        </div>
+        <div class="game-bottom"><span id="gameScore">SCORE 0</span><button class="text-btn" id="gameRestart">↻ Restart</button></div>
+      </section>
+
+      <section class="screen" id="calendarScreen">
+        <div class="section-head"><div><div class="eyebrow">YOUR DAYS</div><h1>Calendar</h1></div><span class="section-icon">▦</span></div>
+        <div class="calendar-card"><div class="calendar-month"><button id="prevMonth">‹</button><b id="monthTitle"></b><button id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
+        <p class="footnote">Today is highlighted. Calendar uses your device date.</p>
+      </section>
+
+      <section class="screen" id="alarmScreen">
+        <div class="section-head"><div><div class="eyebrow">WAKE-UP CALL</div><h1>Alarm</h1></div><span class="section-icon">◴</span></div>
+        <div class="alarm-card"><label for="alarmTime">Alarm time</label><input type="time" id="alarmTime" value="07:00"><div class="switch-row"><span><b>Alarm enabled</b><small>Runs while this page is open</small></span><label class="switch"><input type="checkbox" id="alarmEnabled"><span></span></label></div><button class="primary-btn" id="saveAlarm">Save alarm</button><p class="footnote" id="alarmStatus">Default alarm: 7:00 AM · disabled</p></div>
+      </section>
+
+      <section class="screen" id="remindersScreen">
+        <div class="section-head"><div><div class="eyebrow">TINY WELLNESS NUDGES</div><h1>Reminders</h1></div><span class="section-icon">♡</span></div>
+        <div class="reminder-list">
+          <div class="reminder-row"><span class="reminder-emoji">📚</span><span><b>Study break</b><small>Take a short break</small></span><label class="switch"><input type="checkbox" data-reminder="study" checked><span></span></label></div>
+          <div class="reminder-row"><span class="reminder-emoji">💧</span><span><b>Drink water</b><small>Stay hydrated</small></span><label class="switch"><input type="checkbox" data-reminder="water" checked><span></span></label></div>
+          <div class="reminder-row"><span class="reminder-emoji">🧍</span><span><b>Stretch</b><small>Move around a little</small></span><label class="switch"><input type="checkbox" data-reminder="stretch" checked><span></span></label></div>
+        </div>
+        <p class="footnote">Reminders run while the website is open. You can change the intervals in Settings.</p>
+      </section>
+
+      <section class="screen" id="musicScreen">
+        <div class="section-head"><div><div class="eyebrow">JUST FOR THE VIBE</div><h1>Music Visualizer</h1></div><span class="section-icon">♫</span></div>
+        <div class="visualizer-card"><div class="equalizer" id="equalizer"></div><b id="visualizerState">Visualizer running</b><small class="muted">Animated bars · no audio playback</small><button class="primary-btn" id="visualizerToggle">Pause visualizer</button></div>
+      </section>
+
+      <section class="screen" id="settingsScreen">
+        <div class="section-head"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1></div><span class="section-icon">⚙</span></div>
+        <div class="settings-list">
+          <label class="setting-row"><span><b>Companion name</b><small>Give your cat a name</small></span><input id="petNameInput" maxlength="14" value="Mochi"></label>
+          <label class="setting-row"><span><b>Theme</b><small>Choose the display look</small></span><select id="themeSelect"><option value="dark">OLED dark</option><option value="light">Soft light</option></select></label>
+          <label class="setting-row"><span><b>Study break interval</b><small>Minutes between reminders</small></span><select id="studyInterval"><option>25</option><option>30</option><option>45</option><option>60</option></select></label>
+          <label class="setting-row"><span><b>Water reminder interval</b><small>Minutes between reminders</small></span><select id="waterInterval"><option>30</option><option>45</option><option selected>60</option><option>90</option></select></label>
+          <label class="setting-row"><span><b>Stretch reminder interval</b><small>Minutes between reminders</small></span><select id="stretchInterval"><option>25</option><option selected>45</option><option>60</option><option>90</option></select></label>
+          <button class="danger-btn" id="resetData">Reset local app data</button>
+        </div>
+        <p class="footnote">Your preferences are saved on this device.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-screen="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-screen="games"><span>✧</span><small>Games</small></button>
+      <button class="nav-item" data-screen="calendar"><span>▦</span><small>Calendar</small></button>
+      <button class="nav-item" data-screen="reminders"><span>♡</span><small>Reminders</small></button>
+      <button class="nav-item" data-screen="more"><span>•••</span><small>More</small></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="notificationModal"><div class="modal-card"><div class="modal-icon">✦</div><h2 id="modalTitle">Hey!</h2><p id="modalMessage"></p><button class="primary-btn" id="modalClose">Got it</button></div></div>
+  <div class="more-sheet" id="moreSheet"><button data-screen="clock">◷ Clock</button><button data-screen="weather">☼ Weather</button><button data-screen="alarm">◴ Alarm</button><button data-screen="music">♫ Music visualizer</button><button data-screen="settings">⚙ Settings</button></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
